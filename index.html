@@ -243,7 +243,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);justify-self
     <div class="sec" data-for="img">
       <h2>Vùng mờ viền</h2>
       <div class="presets" id="presets">
-        <button data-p="sample">Như mẫu (trái, trên)</button><button data-p="left">Chỉ cạnh trái</button><button data-p="right">Chỉ cạnh phải</button><button data-p="all">Đều 4 cạnh</button><button data-p="oval">Bầu dục</button><button data-p="none">Không mờ</button><button data-p="portrait">Chân dung khung oval</button><button data-p="scene">Phong cảnh hoà nền tự nhiên</button>
+        <button data-p="sample">Như mẫu (trái, trên)</button><button data-p="left">Chỉ cạnh trái</button><button data-p="right">Chỉ cạnh phải</button><button data-p="all">Đều 4 cạnh</button><button data-p="oval">Bầu dục</button><button data-p="none">Không mờ</button><button data-p="portrait">Chân dung khung oval</button><button data-p="scene">Phong cảnh hoà nền tự nhiên</button><button data-p="mist">Toả từ tâm, sương mờ</button><button data-p="fadeTop">Tan dần lên trên</button><button data-p="fadeBottom">Tan dần xuống dưới</button><button data-p="fadeLR">Tan hai bên</button><button data-p="fade4">Tan dần 4 phía</button><button data-p="fade4s">Tan 4 phía, sương rộng</button>
       </div>
       <h3>Mẫu thiết lập đã lưu</h3>
       <div class="presets" id="myPresets"></div>
@@ -251,16 +251,28 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);justify-self
       <label class="row mt" style="grid-template-columns:96px minmax(0,1fr)"><span>Ảnh chèn mới</span><select id="autoPreset"></select></label>
       <p class="small">Lưu toàn bộ thông số vùng mờ, độ mờ, độ gợn từng cạnh, nhoè, ám màu, viền khung và màu ảnh của ảnh đang chọn. Bấm tên mẫu để áp dụng cho ảnh đang chọn; chọn mẫu ở ô "Ảnh chèn mới" để mọi ảnh thêm vào sau tự áp dụng. Mẫu được ghi nhớ trên trình duyệt này và lưu kèm tệp dự án.</p>
       <h3>Khung giữ lại</h3>
-      <div class="seg" data-seg="frame"><button data-v="rect">Chữ nhật</button><button data-v="ellipse">Bầu dục</button></div>
+      <div class="seg" data-seg="frame"><button data-v="rect">Chữ nhật</button><button data-v="ellipse">Bầu dục</button><button data-v="radial">Toả từ tâm</button></div>
+      <h3>Kiểu chuyển mờ</h3>
+      <div class="seg" data-seg="curve"><button data-v="smooth">Mượt</button><button data-v="gauss">Tự nhiên (sương)</button><button data-v="linear">Đều</button></div>
+      <div id="radBox">
+        <h3>Mờ toả từ tâm ra viền</h3>
+        <label class="row"><span>Vùng rõ nét</span><input type="range" data-k="core" min="0" max="95"><output data-u="%"></output></label>
+        <label class="row"><span>Tầm toả ngang</span><input type="range" data-k="mrx" min="30" max="200"><output data-u="%"></output></label>
+        <label class="row"><span>Tầm toả dọc</span><input type="range" data-k="mry" min="30" max="200"><output data-u="%"></output></label>
+        <label class="row"><span>Dời tâm ngang</span><input type="range" data-k="mcx" min="-90" max="90"><output></output></label>
+        <label class="row"><span>Dời tâm dọc</span><input type="range" data-k="mcy" min="-90" max="90"><output></output></label>
+        <p class="small">Vùng rõ nét nhỏ thì mờ bắt đầu ngay gần tâm và lan rộng ra viền. Tầm toả trên 100% giữ thêm phần góc ảnh; dưới 100% thu gọn vùng hiện. Các thanh mờ từng cạnh bên dưới vẫn cộng thêm vào.</p>
+      </div>
       <h3>Hình dáng đường viền</h3>
       <div class="seg" data-seg="edge"><button data-v="straight">Thẳng</button><button data-v="wave">Gợn sóng</button><button data-v="natural">Tự nhiên</button></div>
       <h3>Kích thước vùng mờ từng cạnh</h3>
-      <label class="row"><span>Cả 4 cạnh</span><input type="range" id="fAll" min="0" max="50" value="0"><output data-u="%">0%</output></label>
-      <label class="row"><span>Trái</span><input type="range" data-k="fL" min="0" max="60"><output data-u="%"></output></label>
-      <label class="row"><span>Phải</span><input type="range" data-k="fR" min="0" max="60"><output data-u="%"></output></label>
-      <label class="row"><span>Trên</span><input type="range" data-k="fT" min="0" max="60"><output data-u="%"></output></label>
-      <label class="row"><span>Dưới</span><input type="range" data-k="fB" min="0" max="60"><output data-u="%"></output></label>
+      <label class="row"><span>Tan đều 4 phía</span><input type="range" id="fAll" min="0" max="100" value="0"><output data-u="%">0%</output></label>
+      <label class="row"><span>Trái</span><input type="range" data-k="fL" min="0" max="100"><output data-u="%"></output></label>
+      <label class="row"><span>Phải</span><input type="range" data-k="fR" min="0" max="100"><output data-u="%"></output></label>
+      <label class="row"><span>Trên</span><input type="range" data-k="fT" min="0" max="100"><output data-u="%"></output></label>
+      <label class="row"><span>Dưới</span><input type="range" data-k="fB" min="0" max="100"><output data-u="%"></output></label>
       <label class="row"><span>Độ mờ viền</span><input type="range" data-k="soft" min="0" max="100"><output></output></label>
+      <p class="small">Kích thước từng cạnh: bề rộng dải mờ (tối đa 100%, tức mờ dần qua hết ảnh). Độ mờ viền: càng cao phần mờ càng tan, nhạt ra xa. Bấm "Xem mặt nạ ảnh" để xem vùng giữ lại (trắng) và vùng mờ.</p>
       <label class="row"><span>Chỉnh riêng từng cạnh</span><input type="checkbox" data-k="sepSoft"><span></span></label>
       <div id="sepBox">
         <p class="small" style="margin:0 0 4px">Độ mờ (độ tan dần) và độ gợn của từng cạnh:</p>
@@ -420,10 +432,10 @@ function rnd(seed){let s=Math.abs(Math.floor(seed*9301+49297))%233280;return()=>
 
 /* ---------- Dữ liệu mặc định ---------- */
 const COMMON={rot:0,opacity:100,blend:'source-over',vis:true,lock:true,hs:1};
-const IMG_DEF={fL:30,fR:0,fT:20,fB:0,soft:40,frame:'rect',edge:'wave',amp:30,freq:3,seed:1,eblur:30,tint:'#c8102e',tintAmt:30,flip:false,cL:0,cR:0,cT:0,cB:0,bri:100,con:100,sat:100,sepSoft:false,sL:40,sR:40,sT:40,sB:40,wL:30,wR:30,wT:30,wB:30,cutMode:'none',cutThr:50,cutSoft:20,cutKey:'#ffffff',cutTol:25,colorize:false,colC:'#ffd36b',colAmt:100,bw:0,bc:'#d4a640',bdouble:true,sep:0};
+const IMG_DEF={fL:30,fR:0,fT:20,fB:0,soft:40,frame:'rect',curve:'smooth',core:30,mcx:0,mcy:0,mrx:100,mry:100,edge:'wave',amp:30,freq:3,seed:1,eblur:30,tint:'#c8102e',tintAmt:30,flip:false,cL:0,cR:0,cT:0,cB:0,bri:100,con:100,sat:100,sepSoft:false,sL:40,sR:40,sT:40,sB:40,wL:30,wR:30,wT:30,wB:30,cutMode:'none',cutThr:50,cutSoft:20,cutKey:'#ffffff',cutTol:25,colorize:false,colC:'#ffd36b',colAmt:100,bw:0,bc:'#d4a640',bdouble:true,sep:0};
 const BGDEF={fit:'cover',zoom:100,ox:0,oy:0,sx:100,sy:100,rot:0,flip:false,cL:0,cR:0,cT:0,cB:0,bri:100,con:100,sat:100,hue:0,blur:0,tint:'#c8102e',tintMode:'color',tintAmt:0};
 const BGTONE={orig:{bri:100,con:100,sat:100,hue:0,blur:0,tintAmt:0},warm:{bri:100,con:105,sat:110,hue:0,tint:'#d4141c',tintMode:'soft-light',tintAmt:55},gold:{bri:105,con:100,sat:100,hue:0,tint:'#e6a21c',tintMode:'color',tintAmt:45},deep:{bri:70,con:115,sat:90,hue:0,tint:'#5a0a10',tintMode:'multiply',tintAmt:35},bw:{bri:100,con:110,sat:0,hue:0,tintAmt:0},soft:{bri:110,con:85,sat:80,blur:25,tintAmt:0}};
-const EDGE=['fL','fR','fT','fB','soft','frame','edge','amp','freq','seed','eblur','tint','tintAmt'];
+const EDGE=['fL','fR','fT','fB','soft','frame','curve','core','mcx','mcy','mrx','mry','edge','amp','freq','seed','eblur','tint','tintAmt'];
 const TXT_DEF={text:'',group:'free',font:'Be Vietnam Pro',fs:60,bold:false,italic:false,upper:false,align:'center',lh:1.2,ls:0,ftype:'solid',c1:'#ffffff',c2:'#f6cd55',c3:'#b07a12',gdir:'v',stroke:0,strokeC:'#7a0a0a',shadow:true,shC:'#000000',shA:45,shB:6,shX:2,shY:3,glow:0,glowC:'#ffcf3f',depth:0,depthC:'#5e0a0a',warp:'none',warpAmt:30,sx:1,sy:1,mode:'text',tc:'#b3121a',cc:'#3a2a1c',tb:true,cb:false,ci:false,cgap:80,rgap:70,tcol:0};
 const ART={
   plain:{ftype:'solid',stroke:0,shadow:false,glow:0,depth:0},
@@ -538,20 +550,27 @@ function edgeFn(L,idx,closed){
   return s=>A*(0.5+0.5*(0.55*Math.sin(T*F*s+p[0])+0.3*Math.sin(T*f2*s+p[1])+0.15*Math.sin(T*f3*s+p[2])));
 }
 const mcache=new WeakMap();
-const mkey=L=>{const s=size(L);return[L.fL,L.fR,L.fT,L.fB,L.soft,L.sepSoft,L.sL,L.sR,L.sT,L.sB,L.wL,L.wR,L.wT,L.wB,L.frame,L.edge,L.amp,L.freq,L.seed,(s.w/s.h).toFixed(2)].join('|')};
+const mkey=L=>{const s=size(L);return[L.fL,L.fR,L.fT,L.fB,L.soft,L.sepSoft,L.sL,L.sR,L.sT,L.sB,L.wL,L.wR,L.wT,L.wB,L.frame,L.curve,L.core,L.mcx,L.mcy,L.mrx,L.mry,L.edge,L.amp,L.freq,L.seed,(s.w/s.h).toFixed(2)].join('|')};
 function getMask(L){
   const key=mkey(L),old=mcache.get(L);if(old&&old.key===key)return old;
   const s=size(L),ar=+(s.w/s.h).toFixed(2),N=520,mw=Math.max(8,Math.round(ar>=1?N:N*ar)),mh=Math.max(8,Math.round(ar>=1?N/ar:N));
   const m=mk(mw,mh),iv=mk(mw,mh),a1=m.getContext('2d').createImageData(mw,mh),a2=iv.getContext('2d').createImageData(mw,mh);
-  const G=v=>0.35*Math.pow(10,v/100),g=G(L.soft),rampG=(t,q)=>t<=0?0:t>=1?1:Math.pow(t*t*(3-2*t),q),ramp=t=>rampG(t,g);
+  const cv=L.curve||'smooth',EG=Math.exp(-6.25);
+  /* t: 0 ở mép ngoài, 1 ở chỗ bắt đầu rõ nét. Mượt: smoothstep; Tự nhiên: đuôi dài kiểu sương (Gauss); Đều: tuyến tính */
+  const shp=t=>cv==='gauss'?(Math.exp(-6.25*(1-t)*(1-t))-EG)/(1-EG):cv==='linear'?t:t*t*(3-2*t);
+  const G=v=>0.35*Math.pow(10,v/100),g=G(L.soft),rampG=(t,q)=>t<=0?0:t>=1?1:Math.pow(shp(t),q),ramp=t=>rampG(t,g);
   const sp=!!L.sepSoft,gL=sp?G(L.sL):g,gR=sp?G(L.sR):g,gT=sp?G(L.sT):g,gB=sp?G(L.sB):g;
-  const fl=L.fL/100,fr=L.fR/100,ft=L.fT/100,fb=L.fB/100,closed=L.frame==='ellipse',E=[0,1,2,3].map(i=>edgeFn(L,i,closed));
+  const fl=L.fL/100,fr=L.fR/100,ft=L.fT/100,fb=L.fB/100,radial=L.frame==='radial',closed=L.frame==='ellipse'||radial,E=[0,1,2,3].map(i=>edgeFn(L,i,closed));
+  const core=Math.min(.95,Math.max(0,(L.core??30)/100)),ccx=.5+(L.mcx||0)/200,ccy=.5+(L.mcy||0)/200,kx=(L.mrx??100)/100,ky=(L.mry??100)/100;
   const oL=new Float32Array(mh),oR=new Float32Array(mh),oT=new Float32Array(mw),oB=new Float32Array(mw);
   for(let y=0;y<mh;y++){const v=(y+.5)/mh;oL[y]=E[0](v);oR[y]=E[1](v)}
   for(let x=0;x<mw;x++){const u=(x+.5)/mw;oT[x]=E[2](u);oB[x]=E[3](u)}
   const d1=a1.data,d2=a2.data;
   for(let y=0;y<mh;y++){const v=(y+.5)/mh;for(let x=0;x<mw;x++){const u=(x+.5)/mw;let a=1;
-    if(!closed){if(fl>0)a*=rampG((u-oL[y])/fl,gL);if(fr>0&&a)a*=rampG((1-u-oR[y])/fr,gR);if(ft>0&&a)a*=rampG((v-oT[x])/ft,gT);if(fb>0&&a)a*=rampG((1-v-oB[x])/fb,gB)}
+    if(radial){const dx=u-ccx,dy=v-ccy,X=dx/Math.max(.02,(dx<0?ccx:1-ccx)*kx),Y=dy/Math.max(.02,(dy<0?ccy:1-ccy)*ky),r=Math.hypot(X,Y),th=Math.atan2(Y,X);
+      const off=2*E[0]((th+Math.PI)/(2*Math.PI)),edge=1-off;a=r<=core*edge?1:ramp((edge-r)/Math.max(.02,edge*(1-core)));
+      if(fl>0&&a)a*=rampG((u-oL[y])/fl,gL);if(fr>0&&a)a*=rampG((1-u-oR[y])/fr,gR);if(ft>0&&a)a*=rampG((v-oT[x])/ft,gT);if(fb>0&&a)a*=rampG((1-v-oB[x])/fb,gB)}
+    else if(!closed){if(fl>0)a*=rampG((u-oL[y])/fl,gL);if(fr>0&&a)a*=rampG((1-u-oR[y])/fr,gR);if(ft>0&&a)a*=rampG((v-oT[x])/ft,gT);if(fb>0&&a)a*=rampG((1-v-oB[x])/fb,gB)}
     else{const X=(u-.5)*2,Y=(v-.5)*2,r=Math.hypot(X,Y),th=Math.atan2(Y,X),cs=Math.cos(th),sn=Math.sin(th);
       const off=2*E[0]((th+Math.PI)/(2*Math.PI)),f=Math.hypot(2*(cs>=0?fr:fl)*cs,2*(sn>=0?fb:ft)*sn);a=f<0.004?(r<=1-off?1:0):ramp((1-off-r)/f)}
     const i=(y*mw+x)*4,val=Math.round(a*255);d1[i]=d1[i+1]=d1[i+2]=d2[i]=d2[i+1]=d2[i+2]=255;d1[i+3]=val;d2[i+3]=255-val}}
@@ -671,7 +690,9 @@ function sparkle(x,cx,cy,r,core,col,gl){
   const a=r*.06;x.fillStyle=hexA(core,.95);x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx+a,cy-a,cx+r,cy);x.quadraticCurveTo(cx+a,cy+a,cx,cy+r);x.quadraticCurveTo(cx-a,cy+a,cx-r,cy);x.quadraticCurveTo(cx-a,cy-a,cx,cy-r);x.fill();
 }
 let qrP=null;function loadQR(){if(window.qrcode||qrP)return;qrP=loadScript('lib/qrcode.js').catch(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')).then(()=>{try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']}catch(e){}fontTick++;draw()}).catch(()=>{qrP=null;toast('Không tải được bộ tạo mã QR, kiểm tra kết nối mạng')})}
-const DRUM=new Image();DRUM.onload=()=>{fontTick++;draw()};DRUM.src=window.TRONGDONG_SRC||'lib/trong-dong.png';
+const DRUM=new Image();let drumOK=false;
+DRUM.onload=()=>{try{const t=mk(1,1).getContext('2d');t.drawImage(DRUM,0,0,1,1);t.getImageData(0,0,1,1);drumOK=true}catch(e){drumOK=false;console.warn('Ảnh trống đồng nạp từ tệp làm khoá xuất ảnh; thiếu lib/trong-dong.js');toast('Thiếu tệp lib/trong-dong.js: họa tiết "Mặt trống đồng" sẽ bị ẩn để vẫn xuất được ảnh')}fontTick++;draw()};
+DRUM.src=window.TRONGDONG_SRC||'lib/trong-dong.png';
 function drawDeco(x,L,W,H){
   const c1=L.c1,c2=L.c2,th=L.thick/100,gl=L.glow/100,R=rnd(L.seed*13+5),m=Math.min(W,H),glow=(col,b)=>{x.shadowColor=col;x.shadowBlur=b};
   switch(L.kind){
@@ -777,7 +798,7 @@ function drawDeco(x,L,W,H){
   case 'rect':case 'ellipse':{const sw=L.thick>0?Math.max(1,m*.12*th):0,path=()=>{x.beginPath();if(L.kind==='rect'){const r=Math.min(W-sw,H-sw)/2*L.radius/100;if(x.roundRect)x.roundRect(sw/2,sw/2,W-sw,H-sw,r);else x.rect(sw/2,sw/2,W-sw,H-sw)}else x.ellipse(W/2,H/2,Math.max(1,W/2-sw/2),Math.max(1,H/2-sw/2),0,0,7)};
     if(L.fill){let f=c1;if(L.two){f=x.createLinearGradient(0,0,0,H);f.addColorStop(0,c1);f.addColorStop(1,c2)}x.fillStyle=f;path();x.fill()}
     if(sw){x.strokeStyle=c2;x.lineWidth=sw;glow(c2,gl*m*.08);path();x.stroke()}break}
-  case 'drum':if(DRUM.naturalWidth){const s=Math.min(W,H),t=mk(W,H),tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(DRUM,(W-s)/2,(H-s)/2,s,s);tx.globalCompositeOperation='source-in';
+  case 'drum':if(DRUM.naturalWidth&&drumOK){const s=Math.min(W,H),t=mk(W,H),tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(DRUM,(W-s)/2,(H-s)/2,s,s);tx.globalCompositeOperation='source-in';
     let f=c1;if(L.two){f=tx.createRadialGradient(W/2,H/2,0,W/2,H/2,s/2);f.addColorStop(0,c2);f.addColorStop(1,c1)}tx.fillStyle=f;tx.fillRect(0,0,W,H);glow(c1,gl*s*.03);x.drawImage(t,0,0);break}
   case 'drumv':{const cx=W/2,cy=H/2,Rr=m/2*.985,lw=Math.max(.8,Rr*.0035*(1+th*3)),T=Math.PI*2;x.strokeStyle=x.fillStyle=c1;x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';glow(c1,gl*Rr*.04);
     const ring=f=>{x.beginPath();x.arc(cx,cy,Rr*f,0,T);x.stroke()};
@@ -924,13 +945,14 @@ function remove(L){layers=layers.filter(l=>l!==L);if(sel===L)sel=layers[layers.l
 function setOut(el){const o=el.parentElement.querySelector('output');if(o&&el.type==='range'){const v=+el.value;o.textContent=(Number.isInteger(v)?v:v.toFixed(el.step&&+el.step<0.1?2:1))+(o.dataset.u||'')}}
 function syncPanel(){
   $$('[data-for]').forEach(s=>s.hidden=!sel||!s.dataset.for.split(' ').includes(sel.type));if(!sel)return;
+  if(sel.type==='img')[['curve','smooth'],['core',30],['mrx',100],['mry',100],['mcx',0],['mcy',0]].forEach(([k,d])=>{if(sel[k]===undefined)sel[k]=d});
   const s=size(sel);
   $$('[data-k]').forEach(el=>{const k=el.dataset.k;if(el.closest('[data-for]')?.hidden)return;
     const v=k==='wp'?Math.round(s.w/bg.w*100):k==='hp'?Math.round(s.h/bg.h*100):k==='fs'?Math.round(sel.fs):sel[k];if(v===undefined)return;
     if(el.type==='checkbox')el.checked=!!v;else if(el!==document.activeElement||el.type!=='textarea')el.value=v;setOut(el)});
   $$('[data-seg]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sel[g.dataset.seg])));
   $$('.tog').forEach(b=>b.classList.toggle('on',!!sel[b.dataset.t]));
-  if(sel.type==='img'){$('#sepBox').hidden=!sel.sepSoft;$('#waveBox').style.opacity=sel.edge==='straight'?.45:1;$('#cutAI').hidden=sel.cutMode!=='ai';$('#cutKey').hidden=sel.cutMode!=='key'}
+  if(sel.type==='img'){$('#sepBox').hidden=!sel.sepSoft;$('#radBox').hidden=sel.frame!=='radial';$('#waveBox').style.opacity=sel.edge==='straight'?.45:1;$('#cutAI').hidden=sel.cutMode!=='ai';$('#cutKey').hidden=sel.cutMode!=='key'}
   if(sel.type==='text'){const ag=sel.mode==='agenda';$$('.aOnly').forEach(e=>e.hidden=!ag);$('#secFx').hidden=ag;$$('.gOnly').forEach(e=>e.hidden=sel.ftype!=='grad');const fr=$('[data-k=fs]');fr.max=Math.max(400,Math.round(bg.w/4));fr.value=Math.round(sel.fs);setOut(fr);if(![...$('#fontSel').options].some(o=>o.value===sel.font)){localF.add(sel.font);fillFontSel()}$('#fontSel').value=sel.font}
   if(sel.type==='deco'){const D=DECO[sel.kind];$('#decoTitle').textContent=D.name;$$('[data-show]').forEach(r=>r.hidden=!D.show.includes(r.dataset.show))}
 }
@@ -962,10 +984,16 @@ $$('[data-seg]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.clos
   if(k==='cutMode'){if(b.dataset.v==='ai')startAI(sel);else if(b.dataset.v==='key'&&!sel._keyed){autoKey(sel);sel._keyed=1}}
   syncPanel();syncSize();draw();commit()}));
 $$('.tog').forEach(b=>b.addEventListener('click',()=>{if(!sel)return;sel[b.dataset.t]=!sel[b.dataset.t];syncPanel();syncSize();draw();commit()}));
-$('#fAll').addEventListener('input',e=>{if(!sel)return;const v=+e.target.value;sel.fL=sel.fR=sel.fT=sel.fB=v;setOut(e.target);syncPanel();draw()});$('#fAll').addEventListener('change',commit);
+$('#fAll').addEventListener('input',e=>{if(!sel)return;const v=+e.target.value;sel.fL=sel.fR=sel.fT=sel.fB=v;if(sel.frame==='ellipse')sel.frame='rect';setOut(e.target);syncPanel();draw()});$('#fAll').addEventListener('change',commit);
 $('#bSeed').onclick=()=>{if(!sel)return;sel.seed=(sel.seed%97)+1;draw();commit()};
 $('#bDecoSeed').onclick=()=>{if(!sel)return;sel.seed=(sel.seed%997)+1;draw();commit()};
-const PRESET={scene:{fL:30,fR:14,fT:38,fB:16,frame:'rect',edge:'natural',amp:45,freq:2.5,soft:55,eblur:35,tint:'#c8141c',tintAmt:45,sepSoft:true,sL:60,sR:45,sT:65,sB:40,wL:50,wR:30,wT:60,wB:20},sample:{fL:35,fR:0,fT:22,fB:10,frame:'rect',edge:'natural',amp:35,freq:2,soft:45,eblur:30,tintAmt:30},left:{fL:40,fR:0,fT:0,fB:0,frame:'rect',edge:'wave',amp:30,freq:2.5,soft:40},right:{fL:0,fR:40,fT:0,fB:0,frame:'rect',edge:'wave',amp:30,freq:2.5,soft:40},all:{fL:18,fR:18,fT:18,fB:18,frame:'rect',edge:'straight',soft:40},oval:{fL:20,fR:20,fT:20,fB:20,frame:'ellipse',edge:'straight',soft:40},none:{fL:0,fR:0,fT:0,fB:0,frame:'rect',edge:'straight',eblur:0,tintAmt:0},portrait:{fL:0,fR:0,fT:0,fB:0,frame:'ellipse',edge:'straight',eblur:0,tintAmt:0,bw:3,bdouble:true}};
+const PRESET={scene:{fL:30,fR:14,fT:38,fB:16,frame:'rect',curve:'smooth',edge:'natural',amp:45,freq:2.5,soft:55,eblur:35,tint:'#c8141c',tintAmt:45,sepSoft:true,sL:60,sR:45,sT:65,sB:40,wL:50,wR:30,wT:60,wB:20},sample:{fL:35,fR:0,fT:22,fB:10,frame:'rect',curve:'smooth',edge:'natural',amp:35,freq:2,soft:45,eblur:30,tintAmt:30},left:{fL:40,fR:0,fT:0,fB:0,frame:'rect',curve:'smooth',edge:'wave',amp:30,freq:2.5,soft:40},right:{fL:0,fR:40,fT:0,fB:0,frame:'rect',curve:'smooth',edge:'wave',amp:30,freq:2.5,soft:40},all:{fL:18,fR:18,fT:18,fB:18,frame:'rect',curve:'smooth',edge:'straight',soft:40},oval:{fL:20,fR:20,fT:20,fB:20,frame:'ellipse',curve:'smooth',edge:'straight',soft:40},none:{fL:0,fR:0,fT:0,fB:0,frame:'rect',curve:'smooth',edge:'straight',eblur:0,tintAmt:0},portrait:{fL:0,fR:0,fT:0,fB:0,frame:'ellipse',curve:'smooth',edge:'straight',eblur:0,tintAmt:0,bw:3,bdouble:true},
+  mist:{fL:0,fR:0,fT:0,fB:0,frame:'radial',curve:'gauss',core:20,mrx:110,mry:110,mcx:0,mcy:0,edge:'natural',amp:25,freq:2,soft:35,eblur:40,sepSoft:false},
+  fadeTop:{fL:0,fR:0,fT:55,fB:0,frame:'rect',curve:'gauss',edge:'natural',amp:25,freq:2,soft:35,eblur:35,sepSoft:false},
+  fadeBottom:{fL:0,fR:0,fT:0,fB:55,frame:'rect',curve:'gauss',edge:'natural',amp:25,freq:2,soft:35,eblur:35,sepSoft:false},
+  fadeLR:{fL:35,fR:35,fT:0,fB:0,frame:'rect',curve:'gauss',edge:'natural',amp:25,freq:2,soft:35,eblur:30,sepSoft:false},
+  fade4:{fL:30,fR:30,fT:30,fB:30,frame:'rect',curve:'gauss',edge:'natural',amp:20,freq:2,soft:35,eblur:30,sepSoft:false},
+  fade4s:{fL:50,fR:50,fT:50,fB:50,frame:'rect',curve:'gauss',edge:'natural',amp:25,freq:2,soft:45,eblur:40,sepSoft:false}};
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sel)return;Object.assign(sel,PRESET[b.dataset.p]);syncPanel();draw();commit()});
 $('#artP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sel)return;Object.assign(sel,ART[b.dataset.a]);syncPanel();syncSize();draw();commit()});
 const SAVEK=[...EDGE,'sepSoft','sL','sR','sT','sB','wL','wR','wT','wB','bw','bc','bdouble','sep','bri','con','sat'];
@@ -1125,15 +1153,15 @@ $('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');i
 $('#bFold').onclick=e=>{showFold=!showFold;e.currentTarget.classList.toggle('on',showFold);e.currentTarget.setAttribute('aria-pressed',showFold);draw()};
 async function renderPage(i,sc){stash();const sb=bg,sl=layers,sm=showMask;bg=pages[i].bg;layers=pages[i].layers;showMask=false;
   const W=Math.round(bg.w*sc),H=Math.round(bg.h*sc),c=mk(W,H);try{compose(c.getContext('2d'),sc,false)}finally{bg=sb;layers=sl;showMask=sm}return c}
-$('#bExportAll').onclick=async()=>{const sc=+$('#exScale').value,fmt=$('#exFmt').value,q=+$('#exQ').value/100;try{await document.fonts.ready}catch(e){}
+$('#bExportAll').onclick=async()=>{try{const sc=+$('#exScale').value,fmt=$('#exFmt').value,q=+$('#exQ').value/100;try{await document.fonts.ready}catch(e){}
   for(let i=0;i<pages.length;i++){toast('Đang dựng '+pages[i].name+'...');await new Promise(r=>setTimeout(r,30));const c=await renderPage(i,sc);
-    const blob=await new Promise(r=>c.toBlob(r,{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],q));await offer(blob,safeName($('#exName').value,'maket-hoi-thao')+'-pa-'+(i+1)+'.'+fmt,true)}};
+    const blob=await toBlobSafe(c,{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],q);await offer(blob,safeName($('#exName').value,'maket-hoi-thao')+'-pa-'+(i+1)+'.'+fmt,true)}}catch(e){exErr(e)}};
 let pdfP=null;
-$('#bPdf').onclick=async()=>{try{if(!window.jspdf){if(!pdfP)pdfP=loadScript('lib/jspdf.umd.min.js').catch(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'));toast('Đang tải bộ tạo PDF...');await pdfP}}catch(e){pdfP=null;return toast('Không tải được bộ tạo PDF, kiểm tra kết nối mạng')}
+$('#bPdf').onclick=async()=>{try{try{if(!window.jspdf){if(!pdfP)pdfP=loadScript('lib/jspdf.umd.min.js').catch(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'));toast('Đang tải bộ tạo PDF...');await pdfP}}catch(e){pdfP=null;return toast('Không tải được bộ tạo PDF, kiểm tra kết nối mạng')}
   const sc=+$('#exScale').value;try{await document.fonts.ready}catch(e){}const {jsPDF}=window.jspdf;let doc=null;
   for(let i=0;i<pages.length;i++){toast('Đang dựng '+pages[i].name+'...');await new Promise(r=>setTimeout(r,30));const c=await renderPage(i,sc),land=c.width>=c.height,mw=land?297:297*c.width/c.height,mh=land?297*c.height/c.width:297,o=land?'l':'p';
     if(!doc)doc=new jsPDF({orientation:o,unit:'mm',format:[mw,mh]});else doc.addPage([mw,mh],o);doc.addImage(c.toDataURL('image/jpeg',.95),'JPEG',0,0,mw,mh)}
-  offer(doc.output('blob'),safeName($('#exName').value,'maket-hoi-thao')+'.pdf',false)};
+  offer(doc.output('blob'),safeName($('#exName').value,'maket-hoi-thao')+'.pdf',false)}catch(e){exErr(e)}};
 $('#bBgMode').onclick=e=>{if(!bg.img){toast('Hãy chọn ảnh nền trước (nút "Ảnh nền")');return}bgMode=!bgMode;e.currentTarget.classList.toggle('on',bgMode);e.currentTarget.setAttribute('aria-pressed',bgMode);if(bgMode){toast('Kéo để di chuyển ảnh nền, lăn chuột để phóng to, thu nhỏ');$('#bgAdj').scrollIntoView({block:'start',behavior:'smooth'})}draw()};
 $('#bHide').onclick=e=>{hideSel=!hideSel;e.currentTarget.classList.toggle('on',hideSel);e.currentTarget.setAttribute('aria-pressed',hideSel);draw()};
 
@@ -1141,6 +1169,8 @@ $('#bHide').onclick=e=>{hideSel=!hideSel;e.currentTarget.classList.toggle('on',h
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
 $('#exQ').oninput=e=>setOut(e.target);$('#exScale').onchange=bgInfo;
 try{if(window.claude&&typeof claude.use==='function')claude.use('downloads').then(n=>{dl=n}).catch(()=>{})}catch(e){}
+const toBlobSafe=(c,type,q)=>new Promise((ok,no)=>{try{c.toBlob(b=>b?ok(b):no(new Error('Trình duyệt không tạo được ảnh (khổ quá lớn?)')),type,q)}catch(e){no(e)}});
+const exErr=e=>{console.error(e);toast(e&&e.name==='SecurityError'?'Không xuất được: có ảnh nạp từ thư mục máy làm khoá khung vẽ. Kiểm tra tệp lib/trong-dong.js.':'Không xuất được: '+(e&&e.message||e))};
 const safeName=(n,d)=>(n.trim().replace(/[^\p{L}\p{N} ._-]/gu,'')||d);
 async function offer(blob,name,isImg){
   if(dl){try{await dl.save({filename:name,data:blob});toast('Đã lưu '+name);return}catch(er){if(er&&er.code==='declined')return toast('Đã huỷ lưu');if(er&&er.code==='rate_limited')return toast('Đang chờ xác nhận lưu, thử lại sau giây lát')}}
@@ -1150,20 +1180,20 @@ async function offer(blob,name,isImg){
   $('#mImg').hidden=!isImg;if(isImg)$('#mImg').src=u;$('#mTitle').textContent=isImg?'Ảnh đã xuất':'Tệp đã tạo';$('#mText2').textContent=isImg?'Nhấn chuột phải (hoặc nhấn giữ trên điện thoại) vào ảnh và chọn "Lưu hình ảnh", hoặc bấm liên kết tải xuống.':'Bấm liên kết để tải tệp.';
   $('#mLink').href=u;$('#mLink').download=name;$('#modal').classList.add('open');
 }
-$('#bExport').onclick=async()=>{
+$('#bExport').onclick=async()=>{try{
   const sc=+$('#exScale').value,fmt=$('#exFmt').value,q=+$('#exQ').value/100,W=Math.round(bg.w*sc),H=Math.round(bg.h*sc);
   if(W*H>60e6)return toast('Ảnh quá lớn, hãy chọn tỉ lệ nhỏ hơn');toast('Đang dựng ảnh '+W+' × '+H+' px...');
   try{await document.fonts.ready}catch(e){}await new Promise(r=>setTimeout(r,30));
   const c=mk(W,H),x=c.getContext('2d'),sm=showMask;showMask=false;compose(x,sc,false);showMask=sm;
-  const blob=await new Promise(r=>c.toBlob(r,{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],q));if(!blob)return toast('Trình duyệt không tạo được ảnh');
-  offer(blob,safeName($('#exName').value,'maket-hoi-thao')+'-pa-'+(cur+1)+'.'+fmt,true)};
+  const blob=await toBlobSafe(c,{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],q);if(!blob)return toast('Trình duyệt không tạo được ảnh');
+  offer(blob,safeName($('#exName').value,'maket-hoi-thao')+'-pa-'+(cur+1)+'.'+fmt,true)}catch(e){exErr(e)}};
 $('#mClose').onclick=()=>$('#modal').classList.remove('open');
 function srcOf(img){if(img._src)return img._src;const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,c=mk(w,h);c.getContext('2d').drawImage(img,0,0);return img._src=c.toDataURL('image/png')}
 function layerOut(L){const {img,_keyed,...r}=L;if(L.type==='img'){r.src=srcOf(img);const e=edits.get(L.id);if(e){r.er=e.er.toDataURL();r.re=e.re.toDataURL()}}return r}
-$('#bSave').onclick=()=>{stash();
+$('#bSave').onclick=()=>{try{stash();
   const used=new Set(pages.flatMap(p=>p.layers.filter(L=>L.type==='text').map(L=>L.font))),fd={};for(const [n,b] of fontData)if(used.has(n))fd[n]=b64(b);
   const data={app:'maket-hoi-thao',v:3,fonts:[...localF],fontData:fd,edgePresets:myP.list,pages:pages.map(p=>({name:p.name,bg:{w:p.bg.w,h:p.bg.h,color:p.bg.color,name:p.bg.name,adj:p.bg.adj,src:p.bg.img?srcOf(p.bg.img):null},layers:p.layers.map(layerOut)}))};
-  offer(new Blob([JSON.stringify(data)],{type:'application/json'}),safeName($('#exName').value,'maket-hoi-thao')+'.json',false)};
+  offer(new Blob([JSON.stringify(data)],{type:'application/json'}),safeName($('#exName').value,'maket-hoi-thao')+'.json',false)}catch(e){exErr(e)}};
 async function buildPage(pd,cache){const bimg=pd.bg&&pd.bg.src?await imgFromURL(pd.bg.src):null,nl=[];
   for(const r of pd.layers||[]){const L={...r,id:uid++};if(L.type==='img'){if(!cache.has(r.src))cache.set(r.src,await imgFromURL(r.src));const img=cache.get(r.src);delete L.src;delete L.er;delete L.re;L.img=img;imgs.set(L.id,img);
       const t=mk(80,60),tx=t.getContext('2d'),s=Math.max(80/L.iw,60/L.ih);tx.drawImage(img,(80-L.iw*s)/2,(60-L.ih*s)/2,L.iw*s,L.ih*s);thumbs.set(L.id,t.toDataURL('image/jpeg',.7));
